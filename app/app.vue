@@ -50,12 +50,12 @@
       </UModal>
 
       <!-- Delete Confirmation Modal -->
-      <UModal v-model="showDeleteConfirm" :ui="{ width: 'sm:max-w-sm' }">
+      <UModal v-model="showDeleteConfirm" :ui="{ width: 'sm:max-w-sm' }" prevent-close>
         <div class="p-6">
           <h2 class="text-lg font-semibold mb-4">Видалити нотатку?</h2>
           <p class="text-gray-600 mb-6">Цю дію неможливо скасувати.</p>
           <div class="flex gap-3">
-            <UButton color="red" @click="deleteConfirmed" :loading="loading">
+            <UButton color="red" @click="deleteConfirmed">
               Видалити
             </UButton>
             <UButton variant="ghost" @click="showDeleteConfirm = false">
@@ -120,13 +120,8 @@ const confirmDelete = (id: string) => {
 }
 
 const deleteConfirmed = () => {
-  loading.value = true
-  try {
-    deleteNote(deleteId.value)
-    showDeleteConfirm.value = false
-    deleteId.value = ''
-  } finally {
-    loading.value = false
-  }
+  deleteNote(deleteId.value)
+  showDeleteConfirm.value = false
+  deleteId.value = ''
 }
 </script>
